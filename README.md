@@ -1,6 +1,6 @@
-# edu-course-proto
+# edu-course-api
 
-课程服务的 Protocol Buffers 定义文件。
+课程服务的 Protocol Buffers 定义文件和 API 定义。
 
 ## 项目结构
 
@@ -98,12 +98,12 @@ git push origin v1.0.0
 
 2. 调用方使用：
 ```bash
-go get github.com/haoyunfeng/edu-course-proto@v1.0.0
+go get github.com/haoyunfeng/edu-course-api@v1.0.0
 ```
 
 在代码中导入：
 ```go
-import course "github.com/haoyunfeng/edu-course-proto/course"
+import course "github.com/haoyunfeng/edu-course-api/course"
 ```
 
 #### 方式二：打包成 tar.gz
@@ -112,7 +112,7 @@ import course "github.com/haoyunfeng/edu-course-proto/course"
 # 生成并打包
 make release VERSION=v1.0.0
 
-# 打包文件位于: dist/edu-course-proto-1.0.0.tar.gz
+# 打包文件位于: dist/edu-course-api-1.0.0.tar.gz
 ```
 
 详细说明请参考 [PACKAGING.md](./PACKAGING.md)

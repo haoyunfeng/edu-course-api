@@ -33,17 +33,17 @@ git push origin v1.0.0
 
 ```bash
 # 直接引入模块
-go get github.com/haoyunfeng/edu-course-proto@v1.0.0
+go get github.com/haoyunfeng/edu-course-api@v1.0.0
 
 # 方式2：使用 replace 指令（开发阶段）
 # 在调用方的 go.mod 中添加：
-replace github.com/haoyunfeng/edu-course-proto => ../edu-course-proto
+replace github.com/haoyunfeng/edu-course-api => ../edu-course-api
 ```
 
 在代码中使用：
 ```go
 import (
-    "github.com/haoyunfeng/edu-course-proto/course"
+    "github.com/haoyunfeng/edu-course-api/course"
     "google.golang.org/grpc"
 )
 
@@ -69,7 +69,7 @@ make package VERSION=v1.0.0
 make release VERSION=v1.0.0
 ```
 
-打包文件会生成在 `dist/` 目录下，例如：`dist/edu-course-proto-1.0.0.tar.gz`
+打包文件会生成在 `dist/` 目录下，例如：`dist/edu-course-api-1.0.0.tar.gz`
 
 #### 2. 分发给调用方
 
@@ -77,18 +77,18 @@ make release VERSION=v1.0.0
 
 ```bash
 # 解压包
-tar -xzf edu-course-proto-1.0.0.tar.gz
-cd edu-course-proto-1.0.0
+tar -xzf edu-course-api-1.0.0.tar.gz
+cd edu-course-api-1.0.0
 
 # 在调用方的项目中，使用 replace 指令
 # 在 go.mod 中添加：
-replace github.com/haoyunfeng/edu-course-proto => /path/to/edu-course-proto-1.0.0
+replace github.com/haoyunfeng/edu-course-api => /path/to/edu-course-api-1.0.0
 ```
 
 或者直接复制到项目中：
 ```bash
 # 将解压后的内容复制到项目的 vendor 或 lib 目录
-cp -r edu-course-proto-1.0.0 /path/to/your-project/vendor/edu-course-proto
+cp -r edu-course-api-1.0.0 /path/to/your-project/vendor/edu-course-api
 ```
 
 ### 方式三：发布到私有 Go 模块仓库
@@ -99,12 +99,12 @@ cp -r edu-course-proto-1.0.0 /path/to/your-project/vendor/edu-course-proto
 
 修改 `proto/course.proto` 中的 `go_package` 选项为私有仓库路径：
 ```protobuf
-option go_package = "github.com/yourcompany/edu-course-proto/course";
+option go_package = "github.com/yourcompany/edu-course-api/course";
 ```
 
 修改 `go.mod` 中的模块路径：
 ```go
-module github.com/yourcompany/edu-course-proto
+module github.com/yourcompany/edu-course-api
 ```
 
 #### 2. 发布到私有仓库
@@ -122,7 +122,7 @@ go mod tidy
 go env -w GOPRIVATE=github.com/yourcompany/*
 
 # 引入模块
-go get github.com/yourcompany/edu-course-proto@v1.0.0
+go get github.com/yourcompany/edu-course-api@v1.0.0
 ```
 
 ## 最佳实践

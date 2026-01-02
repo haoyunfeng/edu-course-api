@@ -8,10 +8,10 @@
 
 ```bash
 # 引入模块（使用特定版本）
-go get github.com/haoyunfeng/edu-course-proto@v1.0.0
+go get github.com/haoyunfeng/edu-course-api@v1.0.0
 
 # 或者在 go.mod 中手动添加
-go mod edit -require github.com/haoyunfeng/edu-course-proto@v1.0.0
+go mod edit -require github.com/haoyunfeng/edu-course-api@v1.0.0
 go mod download
 ```
 
@@ -27,7 +27,7 @@ import (
     "google.golang.org/grpc"
     "google.golang.org/grpc/credentials/insecure"
     
-    course "github.com/haoyunfeng/edu-course-proto/course"
+    course "github.com/haoyunfeng/edu-course-api/course"
 )
 
 func main() {
@@ -74,7 +74,7 @@ module your-project
 go 1.21
 
 require (
-    github.com/haoyunfeng/edu-course-proto v1.0.0
+    github.com/haoyunfeng/edu-course-api v1.0.0
     google.golang.org/grpc v1.60.0
     google.golang.org/protobuf v1.31.0
 )
@@ -82,7 +82,7 @@ require (
 
 **注意**：如果模块还未发布到 GitHub，可以使用 replace 指令进行本地开发：
 ```go
-replace github.com/haoyunfeng/edu-course-proto => ../edu-course-proto
+replace github.com/haoyunfeng/edu-course-api => ../edu-course-api
 ```
 
 ## 方式二：使用本地打包文件
@@ -91,8 +91,8 @@ replace github.com/haoyunfeng/edu-course-proto => ../edu-course-proto
 
 ```bash
 # 解压打包文件
-tar -xzf edu-course-proto-1.0.0.tar.gz
-mv edu-course-proto-1.0.0 /path/to/your-project/vendor/edu-course-proto
+tar -xzf edu-course-api-1.0.0.tar.gz
+mv edu-course-api-1.0.0 /path/to/your-project/vendor/edu-course-api
 ```
 
 ### 2. 在调用方的 go.mod 中使用 replace
@@ -103,12 +103,12 @@ module your-project
 go 1.21
 
 require (
-    github.com/haoyunfeng/edu-course-proto v0.0.0-00010101000000-000000000000
+    github.com/haoyunfeng/edu-course-api v0.0.0-00010101000000-000000000000
     google.golang.org/grpc v1.60.0
     google.golang.org/protobuf v1.31.0
 )
 
-replace github.com/haoyunfeng/edu-course-proto => ./vendor/edu-course-proto
+replace github.com/haoyunfeng/edu-course-api => ./vendor/edu-course-api
 ```
 
 ### 3. 在代码中使用
@@ -123,7 +123,7 @@ import (
     "google.golang.org/grpc"
     "google.golang.org/grpc/credentials/insecure"
     
-    course "github.com/haoyunfeng/edu-course-proto/course"
+    course "github.com/haoyunfeng/edu-course-api/course"
 )
 
 func main() {
@@ -157,7 +157,7 @@ import (
     "time"
     
     "google.golang.org/grpc"
-    course "github.com/haoyunfeng/edu-course-proto/course"
+    course "github.com/haoyunfeng/edu-course-api/course"
 )
 
 type server struct {

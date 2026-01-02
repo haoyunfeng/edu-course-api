@@ -2,7 +2,7 @@
 
 ## 常见问题
 
-### 1. go: warning: "github.com/haoyunfeng/edu-course-proto/course/..." matched no packages
+### 1. go: warning: "github.com/haoyunfeng/edu-course-api/course/..." matched no packages
 
 **问题原因**：
 模块路径不一致。`go.mod` 中的模块名必须与 Git 仓库路径匹配。
@@ -10,12 +10,12 @@
 **解决方案**：
 1. 确保 `proto/course.proto` 中的 `go_package` 选项为：
    ```protobuf
-   option go_package = "github.com/haoyunfeng/edu-course-proto/course";
+   option go_package = "github.com/haoyunfeng/edu-course-api/course";
    ```
 
 2. 确保 `go.mod` 中的模块路径为：
    ```go
-   module github.com/haoyunfeng/edu-course-proto
+   module github.com/haoyunfeng/edu-course-api
    ```
 
 3. 重新生成代码：
@@ -27,10 +27,10 @@
 4. 验证模块路径：
    ```bash
    go list -m
-   # 应该输出：github.com/haoyunfeng/edu-course-proto
+   # 应该输出：github.com/haoyunfeng/edu-course-api
    ```
 
-### 2. cannot find package "github.com/haoyunfeng/edu-course-proto/course"
+### 2. cannot find package "github.com/haoyunfeng/edu-course-api/course"
 
 **问题原因**：
 - 模块还未发布到 GitHub
@@ -41,7 +41,7 @@
 **方案A：使用 replace 指令（本地开发）**
 在调用方的 `go.mod` 中添加：
 ```go
-replace github.com/haoyunfeng/edu-course-proto => /path/to/edu-course-proto
+replace github.com/haoyunfeng/edu-course-api => /path/to/edu-course-api
 ```
 
 **方案B：发布到 GitHub**
@@ -60,7 +60,7 @@ replace github.com/haoyunfeng/edu-course-proto => /path/to/edu-course-proto
 
 3. 调用方使用：
    ```bash
-   go get github.com/haoyunfeng/edu-course-proto@v1.0.0
+   go get github.com/haoyunfeng/edu-course-api@v1.0.0
    ```
 
 ### 3. protoc-gen-go: program not found
@@ -85,7 +85,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 **解决方案**：
 1. 检查 `go_package` 选项：
    ```protobuf
-   option go_package = "github.com/haoyunfeng/edu-course-proto/course";
+   option go_package = "github.com/haoyunfeng/edu-course-api/course";
    ```
    格式应该是：`<Git仓库路径>/course`
 
@@ -107,8 +107,8 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 1. **不要在模块根目录中 go get 自己的模块**
    ```bash
    # 错误：在模块根目录中执行
-   cd /path/to/edu-course-proto
-   go get github.com/haoyunfeng/edu-course-proto@v1.0.1  # ❌ 错误
+   cd /path/to/edu-course-api
+   go get github.com/haoyunfeng/edu-course-api@v1.0.1  # ❌ 错误
    ```
    
    正确做法：在调用方的项目中执行 `go get`
@@ -121,12 +121,12 @@ export PATH="$PATH:$(go env GOPATH)/bin"
    如果发现有指向自己的 replace 指令（这是示例代码），需要删除：
    ```go
    // 错误示例（应该删除）
-   replace github.com/haoyunfeng/edu-course-proto => /path/to/edu-course-proto
+   replace github.com/haoyunfeng/edu-course-api => /path/to/edu-course-api
    ```
    
    删除方法：
    ```bash
-   go mod edit -dropreplace github.com/haoyunfeng/edu-course-proto
+   go mod edit -dropreplace github.com/haoyunfeng/edu-course-api
    ```
 
 3. **如果要创建新版本，应该：**
@@ -147,7 +147,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 4. **调用方使用新版本：**
    ```bash
    # 在调用方的项目中（不是模块根目录）
-   go get github.com/haoyunfeng/edu-course-proto@v1.0.1
+   go get github.com/haoyunfeng/edu-course-api@v1.0.1
    ```
 
 ### 6. replacement directory ./pb_stub does not exist
@@ -164,7 +164,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 
 2. 如果发现有类似这样的错误 replace：
    ```go
-   replace github.com/haoyunfeng/edu-course-proto/course => ./course_stub
+   replace github.com/haoyunfeng/edu-course-api/course => ./course_stub
    ```
    
    这是错误的！正确的做法应该是：
@@ -172,15 +172,15 @@ export PATH="$PATH:$(go env GOPATH)/bin"
    **方案A：删除错误的 replace（推荐）**
    如果模块已经发布到 GitHub，直接删除这个 replace 指令：
    ```bash
-   go mod edit -dropreplace github.com/haoyunfeng/edu-course-proto/course
+   go mod edit -dropreplace github.com/haoyunfeng/edu-course-api/course
    ```
 
    **方案B：使用正确的 replace**
    如果要使用本地路径，应该是：
    ```go
-   replace github.com/haoyunfeng/edu-course-proto => /path/to/edu-course-proto
+   replace github.com/haoyunfeng/edu-course-api => /path/to/edu-course-api
    ```
-   注意：替换的是模块路径 `github.com/haoyunfeng/edu-course-proto`，而不是包路径 `github.com/haoyunfeng/edu-course-proto/course`
+   注意：替换的是模块路径 `github.com/haoyunfeng/edu-course-api`，而不是包路径 `github.com/haoyunfeng/edu-course-api/course`
 
 3. 清理并重新下载依赖：
    ```bash
@@ -188,8 +188,8 @@ export PATH="$PATH:$(go env GOPATH)/bin"
    ```
 
 **重要提示**：
-- 模块路径：`github.com/haoyunfeng/edu-course-proto`（用于 replace 和 go get）
-- 包路径：`github.com/haoyunfeng/edu-course-proto/course`（用于 import）
+- 模块路径：`github.com/haoyunfeng/edu-course-api`（用于 replace 和 go get）
+- 包路径：`github.com/haoyunfeng/edu-course-api/course`（用于 import）
 - replace 指令应该替换模块路径，而不是包路径
 
 ## 验证步骤
@@ -202,11 +202,11 @@ make generate-protoc
 
 # 2. 检查模块路径
 go list -m
-# 应该输出：github.com/haoyunfeng/edu-course-proto
+# 应该输出：github.com/haoyunfeng/edu-course-api
 
 # 3. 检查包路径
 go list ./course/...
-# 应该输出：github.com/haoyunfeng/edu-course-proto/course
+# 应该输出：github.com/haoyunfeng/edu-course-api/course
 
 # 4. 编译验证
 go build ./course/...

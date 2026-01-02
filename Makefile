@@ -50,7 +50,7 @@ package:
 		exit 1; \
 	fi
 	@VERSION=$${VERSION:-$(shell git describe --tags --always 2>/dev/null || echo "v0.0.0")}; \
-	PACKAGE_NAME="edu-course-proto-$${VERSION#v}"; \
+	PACKAGE_NAME="edu-course-api-$${VERSION#v}"; \
 	PACKAGE_DIR="dist/$$PACKAGE_NAME"; \
 	mkdir -p $$PACKAGE_DIR; \
 	cp -r course $$PACKAGE_DIR/; \
@@ -69,4 +69,4 @@ release:
 	fi
 	@$(MAKE) generate-protoc
 	@$(MAKE) package VERSION=$$VERSION
-	@echo "Release package ready: dist/edu-course-proto-$${VERSION#v}.tar.gz"
+	@echo "Release package ready: dist/edu-course-api-$${VERSION#v}.tar.gz"

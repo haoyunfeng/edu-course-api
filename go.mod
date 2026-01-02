@@ -1,4 +1,4 @@
-module github.com/haoyunfeng/edu-course-proto
+module github.com/haoyunfeng/edu-course-api
 
 go 1.24.0
 
